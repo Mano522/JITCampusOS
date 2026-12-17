@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JIT CampusOS • Student &amp; Academic Operations Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <!-- ==================== SPLIT-SCREEN AUTH PLATFORM ==================== -->
+  <div id="authView" class="auth-split">
+    <aside class="auth-hero">
+      <div class="auth-hero-bg" aria-hidden="true"></div>
+      <div class="auth-hero-inner">
+        <div class="hero-brand">
+          <div class="hero-logo" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="24" height="24" fill="none">
+              <path d="M16 3L3 9.5L16 16L29 9.5L16 3Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M8 13V22C8 24.8 11.6 27 16 27C20.4 27 24 24.8 24 22V13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M27 11.5V21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="hero-brand-name">JIT CampusOS</span>
+            <span class="hero-brand-loc">Jyothy Institute of Technology • Bengaluru</span>
+          </div>
+        </div>
+
+        <div class="hero-copy">
+          <span class="hero-pill">Academic Session 2026–2027</span>
+          <h1>Unified Academic &amp; Student Operations.</h1>
+          <p>
+            One modern workspace for admissions, real-time fee ledgers, digital leave approvals,
+            and student records—built for speed and clarity.
+          </p>
+
+          <div class="hero-features">
+            <div class="hero-feat">
+              <span class="feat-dot"></span>
+              <div>
+                <strong>Instant Admission Tracking</strong>
+                <span>Submit dossiers with dynamic programme &amp; exam validation.</span>
+              </div>
+            </div>
+            <div class="hero-feat">
+              <span class="feat-dot"></span>
+              <div>
+                <strong>Live Fee Ledger &amp; Receipts</strong>
+                <span>Pay tuition installments and download printable receipts.</span>
+              </div>
+            </div>
+            <div class="hero-feat">
+              <span class="feat-dot"></span>
+              <div>
+                <strong>Admin Supervision Console</strong>
+                <span>Approve applications, review leaves, and audit collections.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <strong>6</strong>
+            <span>Degree Programmes</span>
+          </div>
+          <div class="hero-stat">
+            <strong>100%</strong>
+            <span>Digital Workflow</span>
+          </div>
+          <div class="hero-stat">
+            <strong>24/7</strong>
+            <span>Student Self-Service</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="auth-panel">
+      <div class="auth-card">
+        <div class="auth-card-head">
+          <h2>Access Your Workspace</h2>
+          <p>Sign in with your institutional credentials or create a student account.</p>
+        </div>
+
+        <div class="auth-tabs">
+          <button id="showLoginTab" class="auth-tab active" type="button">Sign In</button>
+          <button id="showRegisterTab" class="auth-tab" type="button">Create Account</button>
+        </div>
+
+        <div id="authAlert" class="toast-banner hidden" role="alert"></div>
+
+        <!-- Sign In Form -->
+        <form id="loginForm" class="auth-form" novalidate>
+          <div class="field-group">
+            <label for="loginEmail">Institutional Email</label>
+            <input id="loginEmail" type="email" class="neu-input" placeholder="you@jyothyit.ac.in" required />
+          </div>
+          <div class="field-group">
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" type="password" class="neu-input" placeholder="Enter your password" required />
+          </div>
+          <button type="submit" class="neu-btn primary-btn full-width-btn">Sign In to CampusOS</button>
+
+          <div class="demo-credentials">
+            <span class="demo-label">One-Click Demo Access</span>
+            <div class="demo-btn-row">
+              <button id="fillStudentDemo" class="neu-btn mini-btn" type="button">Student Demo</button>
+              <button id="fillAdminDemo" class="neu-btn mini-btn" type="button">Admin Demo</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Create Account Form -->
+        <form id="registerForm" class="auth-form hidden" novalidate>
+          <div class="field-group">
+            <label for="regName">Full Name *</label>
+            <input id="regName" type="text" class="neu-input" placeholder="e.g. Rohan Verma" required />
+          </div>
+          <div class="field-group">
+            <label for="regEmail">Email Address *</label>
+            <input id="regEmail" type="email" class="neu-input" placeholder="rohan@example.com" required />
+          </div>
+          <div class="field-group">
+            <label for="regAppNo">Application Number (Optional)</label>
+            <input id="regAppNo" type="text" class="neu-input" placeholder="e.g. ADM-2026-1001" />
+          </div>
+          <div class="form-grid">
+            <div class="field-group">
+              <label for="regPassword">Password *</label>
+              <input id="regPassword" type="password" class="neu-input" placeholder="Min 6 characters" required />
+            </div>
+            <div class="field-group">
+              <label for="regConfirm">Confirm Password *</label>
+              <input id="regConfirm" type="password" class="neu-input" placeholder="Repeat password" required />
+            </div>
+          </div>
+          <button type="submit" class="neu-btn primary-btn full-width-btn">Create Student Account</button>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== SIDEBAR + WORKSPACE PORTAL ==================== -->
+  <div id="portalView" class="workspace-shell hidden">
+    <div id="sidebarBackdrop" class="sidebar-backdrop hidden"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside id="portalSidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+            <path d="M16 3L3 9.5L16 16L29 9.5L16 3Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M8 13V22C8 24.8 11.6 27 16 27C20.4 27 24 24.8 24 22V13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">JIT CampusOS</span>
+          <span class="brand-subtitle">Jyothy Institute</span>
+        </div>
+      </div>
+
+      <div class="sidebar-scroll">
+        <div class="nav-section-label student-only">Student Workspace</div>
+        <div class="nav-section-label admin-only hidden">Admin Console</div>
+
+        <nav class="portal-nav" aria-label="Portal Modules">
+          <!-- Student Portal Tabs -->
+          <button class="nav-tab student-only active" data-tab="dashboard" type="button">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none"><rect x="3" y="3" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="11" y="3" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="11" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="11" y="11" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>Overview</span>
+          </button>
+          <button class="nav-tab student-only" data-tab="admission" type="button">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none"><path d="M6 3h6l4 4v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="1.6"/><path d="M12 3v4h4M8 11h4M8 14h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span>Admissions</span>
+          </button>
+          <button class="nav-tab student-only" data-tab="fees" type="button">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none"><rect x="2.5" y="4.5" width="15" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 8.5h15M6 12.5h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span>Fee Ledger</span>
+          </button>
+          <button class="nav-tab student-only" data-tab="leave" type="button">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none"><rect x="3" y="4" width="14" height="13" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M7 2.5v3M13 2.5v3M3 8.5h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span>Leave Desk</span>
+          </button>
+          <button class="nav-tab student-only" data-tab="profile" type="button">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none"><circle cx="10" cy="7" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 16.5a5.5 5.5 0 0 1 11 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span>Student Profile</span>
+          </button>
+          <button class="nav-tab student-only" data-tab="status" type="button">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none"><path d="M4 10.5l3.5 3.5L16 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Track Status</span>
+          </button>
+
+          <!-- Admin Supervision & Monitoring Tabs -->
+          <button class="nav-tab admin-only hidden" data-tab="admin-overview" type="button">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none"><path d="M3 15V9m5 6V5m5 10v-4m4 4V7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span>Command Center</span>
+          </button>
+          <button class="nav-tab admin-only hidden" data-tab="admin-admissions" type="button">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none"><path d="M6 3h6l4 4v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="1.6"/><path d="M8 12l2 2 3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Admission Queue</span>
+          </button>
+          <button class="nav-tab admin-only hidden" data-tab="admin-leaves" type="button">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none"><rect x="3" y="4" width="14" height="13" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M7 12l2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Leave Approvals</span>
+          </button>
+          <button class="nav-tab admin-only hidden" data-tab="admin-fees" type="button">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.6"/><path d="M10 6v8M7.5 8.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            <span>Fee Analytics</span>
+          </button>
+          <button class="nav-tab admin-only hidden" data-tab="admin-users" type="button">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none"><circle cx="8" cy="7.5" r="2.8" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 16a4.5 4.5 0 0 1 9 0M14 9.5a2 2 0 1 0 0-4M16.5 16a3.5 3.5 0 0 0-2.5-3.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span>User Directory</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="user-avatar" id="userAvatarInitial">U</div>
+          <div class="user-meta">
+            <span id="currentUserName" class="user-name">User</span>
+            <span id="currentUserRole" class="badge badge-approved">Student</span>
+          </div>
+        </div>
+        <button id="logoutBtn" class="logout-btn" type="button" title="Sign Out">
+          <svg viewBox="0 0 20 20" width="17" height="17" fill="none"><path d="M12.5 5.5V4a1.5 1.5 0 0 0-1.5-1.5H4.5A1.5 1.5 0 0 0 3 4v12a1.5 1.5 0 0 0 1.5 1.5H11a1.5 1.5 0 0 0 1.5-1.5v-1.5M8.5 10h8.5m0 0-2.5-2.5M17 10l-2.5 2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Right Area -->
+    <div class="workspace-main">
+      <!-- Top Command Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobileMenuBtn" class="mobile-menu-btn" type="button" aria-label="Toggle Menu">
+            <svg viewBox="0 0 20 20" width="20" height="20" fill="none"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+          <div>
+            <h1 id="activePageTitle" class="topbar-title">Overview</h1>
+            <span class="topbar-sub">Academic Session 2026–2027 • Bengaluru Campus</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div id="studentSwitcherWrap" class="student-switcher">
+            <label for="globalStudentSelect" class="sr-only">Active Student</label>
+            <select id="globalStudentSelect" class="neu-input compact-select" title="Select Active Student"></select>
+          </div>
+          <div id="dbStatusBadge" class="db-badge" title="Database Connection Status">
+            <span class="status-dot"></span>
+            <span id="dbStatusText">Connecting...</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Global Toast / Alert Container -->
+      <div id="toastBanner" class="toast-banner hidden" role="status" aria-live="polite"></div>
+
+      <!-- Main Content -->
+      <main class="portal-main">
+
+        <!-- 1. HOME / DASHBOARD MODULE -->
+        <section id="tab-dashboard" class="tab-panel active">
+          <div class="spotlight-banner">
+            <div class="spotlight-copy">
+              <span class="eyebrow">Student Command Center</span>
+              <h2 id="welcomeHeading">Welcome to JIT CampusOS</h2>
+              <p>
+                Manage your programme admission, clear semester fee installments, apply for academic or
+                medical leave, and track approvals in real time.
+              </p>
+            </div>
+            <div class="banner-actions">
+              <button class="neu-btn emerald-btn" data-goto="admission" type="button">+ New Admission</button>
+              <button class="neu-btn glass-btn" data-goto="fees" type="button">Pay Fees</button>
+              <button class="neu-btn glass-btn" data-goto="leave" type="button">Apply Leave</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Admission Status</span>
+                <span class="kpi-icon kpi-icon-emerald">🎓</span>
+              </div>
+              <div id="dashAdmissionStatus" class="kpi-value">—</div>
+              <span id="dashAdmissionMeta" class="kpi-meta">No record selected</span>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Total Programme Fee</span>
+                <span class="kpi-icon kpi-icon-slate">🏛️</span>
+              </div>
+              <div id="dashTotalFee" class="kpi-value mono">₹0</div>
+              <span class="kpi-meta">Annual Tuition Structure</span>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Amount Paid</span>
+                <span class="kpi-icon kpi-icon-teal">✓</span>
+              </div>
+              <div id="dashPaidFee" class="kpi-value mono">₹0</div>
+              <span id="dashPaymentCount" class="kpi-meta">0 transactions</span>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Pending Balance</span>
+                <span class="kpi-icon kpi-icon-amber">⏳</span>
+              </div>
+              <div id="dashPendingFee" class="kpi-value mono">₹0</div>
+              <span class="kpi-meta">Remaining payable balance</span>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Leave Requests</span>
+                <span class="kpi-icon kpi-icon-indigo">📅</span>
+              </div>
+              <div id="dashLeaveStatus" class="kpi-value">0</div>
+              <span id="dashLeaveMeta" class="kpi-meta">0 pending approvals</span>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="neu-card panel-card">
+              <div class="panel-head">
+                <div>
+                  <h3>Recent Fee Transactions</h3>
+                  <span class="muted-text">Latest receipts &amp; payment history</span>
+                </div>
+                <button class="link-btn" data-goto="status" type="button">View All →</button>
+              </div>
+              <div id="dashRecentPayments" class="mini-list"></div>
+            </section>
+
+            <section class="neu-card panel-card">
+              <div class="panel-head">
+                <div>
+                  <h3>Recent Leave Requests</h3>
+                  <span class="muted-text">Submitted absence &amp; on-duty applications</span>
+                </div>
+                <button class="link-btn" data-goto="status" type="button">View All →</button>
+              </div>
+              <div id="dashRecentLeaves" class="mini-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <!-- 2. STUDENT ADMISSION MODULE -->
+        <section id="tab-admission" class="tab-panel">
+          <div class="split-layout">
+            <section class="neu-card form-card">
+              <div class="panel-head">
+                <div>
+                  <h3>Student Admission Application</h3>
+                  <p class="muted-text">Complete all sections below to generate your application number.</p>
+                </div>
+              </div>
+
+              <form id="admissionForm" novalidate>
+                <div class="form-grid">
+                  <div class="field-group">
+                    <label for="admName">Full Name *</label>
+                    <input id="admName" name="student_name" type="text" class="neu-input" placeholder="e.g. Priya Nair" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="admDob">Date of Birth *</label>
+                    <input id="admDob" name="dob" type="date" class="neu-input" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="admGender">Gender *</label>
+                    <select id="admGender" name="gender" class="neu-input" required>
+                      <option value="">Select Gender</option>
+                      <option value="Female">Female</option>
+                      <option value="Male">Male</option>
+                      <option value="Other">Other</option>
+                    </select>
+                  </div>
+                  <div class="field-group">
+                    <label for="admEmail">Email Address *</label>
+                    <input id="admEmail" name="email" type="email" class="neu-input" placeholder="student@example.com" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="admMobile">Mobile Number *</label>
+                    <input id="admMobile" name="mobile" type="tel" class="neu-input" placeholder="10-digit mobile number" maxlength="10" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="admMode">Mode of Study *</label>
+                    <select id="admMode" name="study_mode" class="neu-input" required>
+                      <option value="">Select Mode</option>
+                      <option value="Offline">Offline (On-Campus)</option>
+                      <option value="Online">Online (Hybrid Live)</option>
+                    </select>
+                  </div>
+                  <div class="field-group full-span">
+                    <label for="admAddress">Residential Address *</label>
+                    <textarea id="admAddress" name="address" class="neu-input" rows="2" placeholder="Street, City, State, PIN Code" required></textarea>
+                  </div>
+                  <div class="field-group">
+                    <label for="admExam">Qualifying Examination *</label>
+                    <select id="admExam" name="qualifying_exam" class="neu-input" required>
+                      <option value="">Select Examination</option>
+                      <option value="10+2 / HSC">10+2 / HSC</option>
+                      <option value="Diploma">Polytechnic Diploma</option>
+                      <option value="Bachelor's Degree">Bachelor's Degree</option>
+                    </select>
+                  </div>
+                  <div class="field-group">
+                    <label for="admScore">Percentage / CGPA *</label>
+                    <input id="admScore" name="score_value" type="text" class="neu-input" placeholder="e.g. 88.5% or 8.9 CGPA" required />
+                  </div>
+                  <div class="field-group full-span">
+                    <label for="admCourse">Course Applying For *</label>
+                    <select id="admCourse" name="course" class="neu-input" required>
+                      <option value="">Select Programme</option>
+                      <option value="B.Tech Computer Science">B.Tech Computer Science (₹1,20,000)</option>
+                      <option value="B.Tech Electronics & Comm.">B.Tech Electronics &amp; Comm. (₹1,10,000)</option>
+                      <option value="BCA (Computer Applications)">BCA (Computer Applications) (₹75,000)</option>
+                      <option value="MCA (Master of Computer App.)">MCA (Master of Computer App.) (₹95,000)</option>
+                      <option value="B.Sc Information Technology">B.Sc Information Technology (₹68,000)</option>
+                      <option value="MBA (Tech Management)">MBA (Tech Management) (₹1,35,000)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Dynamic Course-Specific Fields -->
+                <div id="dynamicCourseFields" class="dynamic-section hidden">
+                  <h4 class="dynamic-title">Programme Specialization Preferences</h4>
+                  <div id="courseDynamicInputs" class="form-grid"></div>
+                </div>
+
+                <!-- Dynamic Exam-Specific Fields -->
+                <div id="dynamicExamFields" class="dynamic-section hidden">
+                  <h4 class="dynamic-title">Qualifying Examination Details</h4>
+                  <div id="examDynamicInputs" class="form-grid"></div>
+                </div>
+
+                <div class="form-actions">
+                  <button type="reset" class="neu-btn">Reset Form</button>
+                  <button type="submit" class="neu-btn primary-btn">Submit Admission Application</button>
+                </div>
+              </form>
+            </section>
+
+            <aside class="neu-card side-card">
+              <h3>Application Summary</h3>
+              <p class="muted-text">Generated details will appear here immediately upon submission.</p>
+              <div id="admissionSummaryBox" class="summary-box">
+                <p class="empty-hint">Submit the admission form to receive your unique Application Number and Fee Structure.</p>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- 3. FEE PAYMENT MODULE -->
+        <section id="tab-fees" class="tab-panel">
+          <div class="split-layout">
+            <section class="neu-card form-card">
+              <div class="panel-head">
+                <div>
+                  <h3>Semester &amp; Tuition Fee Payment</h3>
+                  <p class="muted-text">Simulated gateway for instant digital receipt generation.</p>
+                </div>
+              </div>
+
+              <div class="fee-overview-strip">
+                <div class="fee-pill">
+                  <span>Course</span>
+                  <strong id="feeCourseName">—</strong>
+                </div>
+                <div class="fee-pill">
+                  <span>Total Fee</span>
+                  <strong id="feeTotalAmount" class="mono">₹0</strong>
+                </div>
+                <div class="fee-pill">
+                  <span>Paid</span>
+                  <strong id="feePaidAmount" class="mono">₹0</strong>
+                </div>
+                <div class="fee-pill highlight">
+                  <span>Remaining Balance</span>
+                  <strong id="feePendingAmount" class="mono">₹0</strong>
+                </div>
+              </div>
+
+              <form id="feePaymentForm" novalidate>
+                <div class="form-grid">
+                  <div class="field-group">
+                    <label for="feePayAmount">Amount to Pay (₹) *</label>
+                    <input id="feePayAmount" type="number" min="1" step="1" class="neu-input mono" placeholder="Enter installment amount" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="feePayMethod">Payment Method *</label>
+                    <select id="feePayMethod" class="neu-input" required>
+                      <option value="">Select Method</option>
+                      <option value="UPI">UPI</option>
+                      <option value="Credit / Debit Card">Credit / Debit Card</option>
+                      <option value="Net Banking">Net Banking</option>
+                      <option value="Demand Draft">Demand Draft</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="preview-strip">
+                  <span>Estimated Balance After Payment:</span>
+                  <strong id="feeRemainingPreview" class="mono">₹0</strong>
+                </div>
+
+                <div class="form-actions">
+                  <button id="feeSubmitBtn" type="submit" class="neu-btn primary-btn">Pay Fee &amp; Generate Receipt</button>
+                </div>
+              </form>
+            </section>
+
+            <aside class="neu-card side-card">
+              <h3>Digital Fee Receipt</h3>
+              <div id="feeReceiptBox" class="summary-box">
+                <p class="empty-hint">Complete a payment to generate an official receipt.</p>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- 4. LEAVE APPLICATION MODULE -->
+        <section id="tab-leave" class="tab-panel">
+          <div class="split-layout">
+            <section class="neu-card form-card">
+              <div class="panel-head">
+                <div>
+                  <h3>Student Leave Request</h3>
+                  <p class="muted-text">Submit medical, casual, or academic on-duty leave applications.</p>
+                </div>
+              </div>
+
+              <form id="leaveForm" novalidate>
+                <div class="form-grid">
+                  <div class="field-group">
+                    <label for="leaveStudentName">Student Name</label>
+                    <input id="leaveStudentName" type="text" class="neu-input" readonly />
+                  </div>
+                  <div class="field-group">
+                    <label for="leaveAppNo">Application / Roll No.</label>
+                    <input id="leaveAppNo" type="text" class="neu-input mono" readonly />
+                  </div>
+                  <div class="field-group">
+                    <label for="leaveType">Leave Type *</label>
+                    <select id="leaveType" class="neu-input" required>
+                      <option value="">Select Leave Type</option>
+                      <option value="Medical Leave">Medical Leave</option>
+                      <option value="Casual Leave">Casual Leave</option>
+                      <option value="Academic / On-Duty">Academic / On-Duty</option>
+                      <option value="Emergency Leave">Emergency Leave</option>
+                    </select>
+                  </div>
+                  <div class="field-group">
+                    <label>Calculated Duration</label>
+                    <div id="leaveDurationPreview" class="duration-box">0 day(s)</div>
+                  </div>
+                  <div class="field-group">
+                    <label for="leaveStart">Start Date *</label>
+                    <input id="leaveStart" type="date" class="neu-input" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="leaveEnd">End Date *</label>
+                    <input id="leaveEnd" type="date" class="neu-input" required />
+                  </div>
+                  <div class="field-group full-span">
+                    <label for="leaveReason">Detailed Reason *</label>
+                    <textarea id="leaveReason" class="neu-input" rows="3" placeholder="Provide clear justification for leave..." required></textarea>
+                  </div>
+                </div>
+
+                <div class="form-actions">
+                  <button type="reset" class="neu-btn">Clear</button>
+                  <button type="submit" class="neu-btn primary-btn">Submit Leave Request</button>
+                </div>
+              </form>
+            </section>
+
+            <aside class="neu-card side-card">
+              <h3>Leave Confirmation</h3>
+              <div id="leaveConfirmationBox" class="summary-box">
+                <p class="empty-hint">Submit a leave request to receive your Leave Reference ID.</p>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- 5. STUDENT PROFILE MODULE -->
+        <section id="tab-profile" class="tab-panel">
+          <div class="split-layout">
+            <section class="neu-card form-card">
+              <div class="panel-head">
+                <div>
+                  <h3>Student Academic Dossier</h3>
+                  <p class="muted-text">Official admission &amp; qualifying academic records.</p>
+                </div>
+                <span id="profStatus" class="badge badge-approved">Approved</span>
+              </div>
+
+              <div class="form-grid">
+                <div class="field-group">
+                  <label>Application Number</label>
+                  <input id="profAppNo" type="text" class="neu-input mono" readonly />
+                </div>
+                <div class="field-group">
+                  <label>Full Name</label>
+                  <input id="profName" type="text" class="neu-input" readonly />
+                </div>
+                <div class="field-group">
+                  <label>Date of Birth</label>
+                  <input id="profDob" type="text" class="neu-input" readonly />
+                </div>
+                <div class="field-group">
+                  <label>Gender</label>
+                  <input id="profGender" type="text" class="neu-input" readonly />
+                </div>
+                <div class="field-group">
+                  <label>Enrolled Course</label>
+                  <input id="profCourse" type="text" class="neu-input" readonly />
+                </div>
+                <div class="field-group">
+                  <label>Qualifying Exam &amp; Score</label>
+                  <input id="profExam" type="text" class="neu-input" readonly />
+                </div>
+                <div class="field-group">
+                  <label>Score / Percentage</label>
+                  <input id="profScore" type="text" class="neu-input" readonly />
+                </div>
+              </div>
+
+              <div id="profExtraBox" class="dynamic-section"></div>
+            </section>
+
+            <section class="neu-card form-card">
+              <div class="panel-head">
+                <div>
+                  <h3>Update Contact &amp; Study Mode</h3>
+                  <p class="muted-text">Changes save directly to your student profile.</p>
+                </div>
+              </div>
+
+              <form id="profileUpdateForm" novalidate>
+                <div class="form-grid">
+                  <div class="field-group">
+                    <label for="profEmail">Email Address *</label>
+                    <input id="profEmail" type="email" class="neu-input" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="profMobile">Mobile Number *</label>
+                    <input id="profMobile" type="tel" class="neu-input" maxlength="10" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="profEmergency">Emergency Contact</label>
+                    <input id="profEmergency" type="tel" class="neu-input" maxlength="10" placeholder="10-digit parent/guardian number" />
+                  </div>
+                  <div class="field-group">
+                    <label for="profMode">Study Mode</label>
+                    <select id="profMode" class="neu-input">
+                      <option value="Offline">Offline</option>
+                      <option value="Online">Online</option>
+                    </select>
+                  </div>
+                  <div class="field-group full-span">
+                    <label for="profAddress">Residential Address *</label>
+                    <textarea id="profAddress" class="neu-input" rows="3" required></textarea>
+                  </div>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="neu-btn primary-btn">Save Profile Changes</button>
+                </div>
+              </form>
+            </section>
+          </div>
+        </section>
+
+        <!-- 6. APPLICATION STATUS & RECORDS MODULE -->
+        <section id="tab-status" class="tab-panel">
+          <div class="records-stack">
+            <!-- Admissions Table -->
+            <section class="neu-card table-card">
+              <div class="panel-head">
+                <div>
+                  <h3>Admission Applications</h3>
+                  <span class="muted-text">View dossiers or update status</span>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="neu-table">
+                  <thead>
+                    <tr>
+                      <th>Application No.</th>
+                      <th>Student Name</th>
+                      <th>Course</th>
+                      <th>Mode</th>
+                      <th>Pending Fee</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="statusAdmissionsBody"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- Payments Table -->
+            <section class="neu-card table-card">
+              <div class="panel-head">
+                <div>
+                  <h3>Fee Payment Receipts</h3>
+                  <span class="muted-text">Completed fee transactions</span>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="neu-table">
+                  <thead>
+                    <tr>
+                      <th>Receipt No.</th>
+                      <th>Application No.</th>
+                      <th>Student</th>
+                      <th>Amount Paid</th>
+                      <th>Method</th>
+                      <th>Remaining Fee</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="statusPaymentsBody"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- Leaves Table -->
+            <section class="neu-card table-card">
+              <div class="panel-head">
+                <div>
+                  <h3>Leave Applications</h3>
+                  <span class="muted-text">Track leave approvals or withdraw pending requests</span>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="neu-table">
+                  <thead>
+                    <tr>
+                      <th>Leave ID</th>
+                      <th>Student</th>
+                      <th>Type</th>
+                      <th>Dates</th>
+                      <th>Days</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="statusLeavesBody"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- ==================== ADMIN SUPERVISION MODULES ==================== -->
+        <section id="tab-admin-overview" class="tab-panel">
+          <div class="spotlight-banner admin-banner">
+            <div class="spotlight-copy">
+              <span class="eyebrow">Administration Supervision Console</span>
+              <h2>Institutional Overview &amp; Live Queues</h2>
+              <p>Review pending admissions, approve student leave requests, monitor fee collections, and manage portal accounts.</p>
+            </div>
+            <div class="banner-actions">
+              <button class="neu-btn emerald-btn" data-goto="admin-admissions" type="button">Review Admissions</button>
+              <button class="neu-btn glass-btn" data-goto="admin-leaves" type="button">Approve Leaves</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Total Students</span>
+                <span class="kpi-icon kpi-icon-slate">👥</span>
+              </div>
+              <div id="admMetricStudents" class="kpi-value mono">0</div>
+              <span class="kpi-meta">Registered applications</span>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Pending Admissions</span>
+                <span class="kpi-icon kpi-icon-amber">📋</span>
+              </div>
+              <div id="admMetricPendingAdm" class="kpi-value mono">0</div>
+              <span class="kpi-meta">Awaiting decision</span>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Total Collected</span>
+                <span class="kpi-icon kpi-icon-emerald">₹</span>
+              </div>
+              <div id="admMetricCollected" class="kpi-value mono">₹0</div>
+              <span class="kpi-meta">Verified fee payments</span>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Outstanding Dues</span>
+                <span class="kpi-icon kpi-icon-indigo">⏳</span>
+              </div>
+              <div id="admMetricPendingFee" class="kpi-value mono">₹0</div>
+              <span class="kpi-meta">Remaining student balance</span>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Pending Leaves</span>
+                <span class="kpi-icon kpi-icon-teal">📅</span>
+              </div>
+              <div id="admMetricPendingLeaves" class="kpi-value mono">0</div>
+              <span class="kpi-meta">Awaiting review</span>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Portal Accounts</span>
+                <span class="kpi-icon kpi-icon-slate">🔐</span>
+              </div>
+              <div id="admMetricUsers" class="kpi-value mono">0</div>
+              <span class="kpi-meta">Active logins</span>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="neu-card panel-card">
+              <div class="panel-head">
+                <div>
+                  <h3>Pending Admission Queue</h3>
+                  <span class="muted-text">Latest applications needing review</span>
+                </div>
+                <button class="link-btn" data-goto="admin-admissions" type="button">Manage All →</button>
+              </div>
+              <div id="adminQueueAdmissions" class="mini-list"></div>
+            </section>
+            <section class="neu-card panel-card">
+              <div class="panel-head">
+                <div>
+                  <h3>Pending Leave Queue</h3>
+                  <span class="muted-text">Requests awaiting action</span>
+                </div>
+                <button class="link-btn" data-goto="admin-leaves" type="button">Manage All →</button>
+              </div>
+              <div id="adminQueueLeaves" class="mini-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="tab-admin-admissions" class="tab-panel">
+          <section class="neu-card table-card">
+            <div class="panel-head">
+              <div>
+                <h3>Admission Approvals &amp; Supervision</h3>
+                <p class="muted-text">Inspect full student dossiers and approve, hold, or reject applications.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="neu-table">
+                <thead>
+                  <tr>
+                    <th>App. No.</th>
+                    <th>Student Name</th>
+                    <th>Course</th>
+                    <th>Exam &amp; Score</th>
+                    <th>Mode</th>
+                    <th>Status</th>
+                    <th>Decision</th>
+                  </tr>
+                </thead>
+                <tbody id="adminAdmissionsBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section id="tab-admin-leaves" class="tab-panel">
+          <section class="neu-card table-card">
+            <div class="panel-head">
+              <div>
+                <h3>Leave Application Approvals</h3>
+                <p class="muted-text">Review student leave requests and issue immediate approvals or rejections.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="neu-table">
+                <thead>
+                  <tr>
+                    <th>Leave ID</th>
+                    <th>Student</th>
+                    <th>Course</th>
+                    <th>Type &amp; Dates</th>
+                    <th>Days</th>
+                    <th>Status</th>
+                    <th>Decision</th>
+                  </tr>
+                </thead>
+                <tbody id="adminLeavesBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section id="tab-admin-fees" class="tab-panel">
+          <div class="records-stack">
+            <section class="neu-card table-card">
+              <div class="panel-head">
+                <div>
+                  <h3>Student Fee Ledger Monitoring</h3>
+                  <p class="muted-text">Track total fee, paid installments, and outstanding dues per student.</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="neu-table">
+                  <thead>
+                    <tr>
+                      <th>App. No.</th>
+                      <th>Student</th>
+                      <th>Course</th>
+                      <th>Total Fee</th>
+                      <th>Paid</th>
+                      <th>Pending</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminFeeLedgerBody"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="neu-card table-card">
+              <div class="panel-head">
+                <div>
+                  <h3>All Fee Payment Receipts</h3>
+                  <p class="muted-text">Complete audit trail of all student fee transactions.</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="neu-table">
+                  <thead>
+                    <tr>
+                      <th>Receipt No.</th>
+                      <th>Student</th>
+                      <th>Amount</th>
+                      <th>Method</th>
+                      <th>Remaining</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminPaymentsBody"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section id="tab-admin-users" class="tab-panel">
+          <section class="neu-card table-card">
+            <div class="panel-head">
+              <div>
+                <h3>Portal User Accounts</h3>
+                <p class="muted-text">Manage registered student and administrator accounts.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="neu-table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Linked App. No.</th>
+                    <th>Role</th>
+                    <th>Supervision Action</th>
+                  </tr>
+                </thead>
+                <tbody id="adminUsersBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Detail / Receipt Modal -->
+  <div id="detailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog neu-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">Record Details</h3>
+        <button id="closeModalBtn" class="neu-btn icon-btn" type="button" aria-label="Close modal">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+      <div class="modal-foot">
+        <button id="printModalBtn" class="neu-btn" type="button">Print</button>
+        <button id="closeModalFooterBtn" class="neu-btn primary-btn" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/jquery-3.7.1.min.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
